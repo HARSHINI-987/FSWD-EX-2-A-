@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Food Delivery Service</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #2C3E50;
+            color: white;
+            padding: 10px 20px;
+            text-align: center;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            padding: 20px;
+        }
+        .menu-item {
+            background-color: white;
+            padding: 20px;
+            margin: 10px;
+            width: 200px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .menu-item img {
+            width: 100%;
+            border-radius: 8px;
+        }
+        .menu-item h3 {
+            color: #333;
+            margin: 10px 0;
+        }
+        .menu-item p {
+            color: #666;
+        }
+        .menu-item button {
+            background-color: #27ae60;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .menu-item button:hover {
+            background-color: #2ecc71;
+        }
+        .order-summary {
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            width: 100%;
+        }
+        .order-summary h3 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .order-summary table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .order-summary table th,
+        .order-summary table td {
+            padding: 10px;
+            text-align: left;
+        }
+        .order-summary table th {
+            background-color: #34495e;
+            color: white;
+        }
+        .order-summary table tr:nth-child(even) {
+            background-color: #ecf0f1;
+        }
+        .order-summary .total {
+            font-size: 20px;
+            text-align: right;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Food Delivery Service</h1>
+    <p>Get your favorite food delivered to your doorstep!</p>
+</header>
+
+<div class="container">
+    <div class="menu-item">
+        <img src="pizza.jpg" alt="Pizza">
+        <h3>Margherita Pizza</h3>
+        <p>A classic pizza with fresh tomatoes, mozzarella, and basil.</p>
+        <p><strong>$12.99</strong></p>
+        <button onclick="addToOrder('Margherita Pizza', 12.99)">Add to Order</button>
+    </div>
+    <div class="menu-item">
+        <img src="burger.jpg" alt="Burger">
+        <h3>Cheeseburger</h3>
+        <p>Delicious beef patty with cheese, lettuce, tomato, and pickles.</p>
+        <p><strong>$8.99</strong></p>
+        <button onclick="addToOrder('Cheeseburger', 8.99)">Add to Order</button>
+    </div>
+    <div class="menu-item">
+        <img src="sushi.jpg" alt="Sushi">
+        <h3>Sushi Rolls</h3>
+        <p>Fresh sushi rolls with salmon, avocado, and rice.</p>
+        <p><strong>$14.99</strong></p>
+        <button onclick="addToOrder('Sushi Rolls', 14.99)">Add to Order</button>
+    </div>
+</div>
+
+<div class="order-summary">
+    <h3>Order Summary</h3>
+    <table id="orderTable">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Order items will appear here -->
+        </tbody>
+    </table>
+    <p class="total">Total: $<span id="totalPrice">0.00</span></p>
+</div>
+
+<script>
+    let total = 0;
+    const orderTable = document.querySelector("#orderTable tbody");
+
+    function addToOrder(itemName, itemPrice) {
+        total += itemPrice;
+
+        // Add item to the order table
+        const row = document.createElement("tr");
+        row.innerHTML = `<td>${itemName}</td><td>$${itemPrice.toFixed(2)}</td>`;
+        orderTable.appendChild(row);
+
+        // Update total price
+        document.getElementById("totalPrice").textContent = total.toFixed(2);
+    }
+</script>
+
+</body>
+</html>
